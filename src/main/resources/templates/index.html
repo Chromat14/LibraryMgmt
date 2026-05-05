@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: sidebar(${activeMenu})}"></div>
+
+    <main class="content-panel">
+        <div th:replace="~{fragments/messages :: flashMessages}"></div>
+        <div class="page-header">
+            <h1>Reporting</h1>
+            <a class="btn btn-outline" th:href="@{/dashboard}">Refresh</a>
+        </div>
+
+        <section class="stats-grid">
+            <div class="stat-card"><span>Authors</span><strong th:text="${authorCount}">0</strong></div>
+            <div class="stat-card"><span>Categories</span><strong th:text="${categoryCount}">0</strong></div>
+            <div class="stat-card"><span>Books</span><strong th:text="${bookCount}">0</strong></div>
+            <div class="stat-card"><span>Members</span><strong th:text="${memberCount}">0</strong></div>
+            <div class="stat-card"><span>Active Rentals</span><strong th:text="${activeRentCount}">0</strong></div>
+            <div class="stat-card"><span>Total Transactions</span><strong th:text="${transactionCount}">0</strong></div>
+        </section>
+
+        <section class="hero-panel">
+            <h2>Library Management Module</h2>
+            <p>Manage authors, categories, books, members, rentals, and returns from a single Thymeleaf module.</p>
+        </section>
+    </main>
+</div>
+</body>
+</html>

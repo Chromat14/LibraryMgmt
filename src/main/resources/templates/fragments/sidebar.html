@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(activeMenu)" class="sidebar">
+    <div class="brand">BOOK RENTAL SYSTEM</div>
+
+    <div class="menu-group-title">Master Data</div>
+    <nav class="menu-group">
+        <a th:href="@{/authors}" th:classappend="${activeMenu == 'authors'} ? 'active' : ''">Author Setup</a>
+        <a th:href="@{/categories}" th:classappend="${activeMenu == 'categories'} ? 'active' : ''">Category Setup</a>
+        <a th:href="@{/members}" th:classappend="${activeMenu == 'members'} ? 'active' : ''">Member Setup</a>
+        <a th:href="@{/books}" th:classappend="${activeMenu == 'books'} ? 'active' : ''">Book Setup</a>
+    </nav>
+
+    <div class="menu-group-title">Transaction</div>
+    <nav class="menu-group">
+        <a th:href="@{/rent}" th:classappend="${activeMenu == 'rent'} ? 'active' : ''">Rent A Book</a>
+        <a th:href="@{/return}" th:classappend="${activeMenu == 'return'} ? 'active' : ''">Return A Book</a>
+    </nav>
+</aside>
+</body>
+</html>
